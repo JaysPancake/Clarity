@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('locations.md')">$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\locations.md').Replace('Game Directory:', '').Trim())</GameDir>
+    <Managed>$(GameDir)\ProjectHospital_Data\Managed</Managed>
+    <DefaultItemExcludes>$(DefaultItemExcludes);PH-Reference/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" />
+    <Reference Include="$(Managed)\Assembly-CSharp.dll;$(Managed)\UnityEngine.dll;$(Managed)\UnityEngine.CoreModule.dll;$(Managed)\UnityEngine.TextRenderingModule.dll;$(Managed)\UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveReferences" Condition="!Exists('$(Managed)\Assembly-CSharp.dll')">
+    <Error Text="Set GameDir to the Project Hospital install directory." />
+  </Target>
+</Project>
