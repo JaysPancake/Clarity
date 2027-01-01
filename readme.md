@@ -1,21 +1,19 @@
 # Clarity
 
-Project Hospital UI mod using the built-in addon loader. Use the bundled Harmony 2.2.2. Version 2.3.3 failed on this Unity runtime with Could not find RuntimeType. The patient panel Init postfix attaches the test badge. LateUpdate provides a fallback if the hook fails.
+A quality-of-life mod for Project Hospital. Clarity aims to make it easier to understand why patients are waiting, what a room or procedure needs, and where a hospital is struggling, without making the simulation easier or changing its medical content.
 
-## Build and install
+**Status:** early development. The current build adds a test badge to the patient panel to verify the game's UI hooks. Patient tracking, surgery readiness and the other features on the roadmap are planned, not released.
 
-Set GameDir to the installation root with the command below, or put the path on the second line of a local locations.md under the heading Game Directory: and omit the property.
+## Getting started
 
-```powershell
-dotnet build -c Release "-p:GameDir=E:\SteamLibrary\steamapps\common\Project Hospital"
-```
+- [Development setup and testing](CONTRIBUTING.md)
+- [UI modding notes](UI-modding.md)
+- [Roadmap](ROADMAP.md) · [Milestones](https://github.com/JaysPancake/Clarity/milestones)
 
-With the game closed, copy Clarity.dll and 0Harmony.dll from bin/Release/net35 into ProjectHospital_Data/StreamingAssets/Addons/Clarity under the game root. Remove that addon folder to uninstall.
+Clarity uses the game's built-in code addon loader, .NET Framework 3.5 and Harmony 2.2.2. No separate loader or Unity editor is required for the current prototype.
 
-## Smoke test
+## Feedback
 
-Enable "Enable loading of code mods (please be careful!)" in the game options and restart. Load a hospital and select a patient. Look for CLARITY TEST at the top center of the patient panel. Switch patients, select staff and reopen the panel. Expect one badge on patients only.
+If something in the game is confusing, [open an issue](https://github.com/JaysPancake/Clarity/issues/new) describing what you were trying to do, what the game showed, and what information would have helped. Screenshots and the game version are useful when reporting UI problems.
 
-Search %USERPROFILE%\AppData\LocalLow\Oxymoron Games\Project Hospital\output_log.txt for [Clarity]. Expect "Harmony patient panel patch installed" at startup, then "Harmony patient panel postfix ran" and "Patient label created". The badge alone cannot confirm Harmony because the fallback creates the same label. The test badge may overlap patient information.
-
-See [UI modding notes](UI-modding.md) for the controller map.
+Clarity is an independent community mod, not affiliated with Oxymoron Games.
