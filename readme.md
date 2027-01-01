@@ -1,8 +1,12 @@
-# Clarity
+# Project Hospital: Clarity
 
-A quality-of-life mod for Project Hospital. Clarity aims to make it easier to understand why patients are waiting, what a room or procedure needs, and where a hospital is struggling, without making the simulation easier or changing its medical content.
+*Understand your hospital, not just manage it.*
 
-**Status:** early development. The current build adds a test badge to the patient panel to verify the game's UI hooks. Patient tracking, surgery readiness and the other features on the roadmap are planned, not released.
+A patient has been waiting for surgery all morning. What’s missing? Clarity aims to show the reason where you’re already looking, on the patient panel. When the game doesn’t reveal the cause, Clarity should say so.
+
+Clarity is a quality-of-life, accessibility and interface mod for Project Hospital. The goal is to make patient care, staffing and hospital operations easier to follow while preserving the challenge and depth of the medical simulation. You’ll be able to choose which tools to use and whether to see recommendations.
+
+**Early prototype.** The current build adds a CLARITY TEST badge to the patient panel. It can overlap patient information. The explanations and management tools on the roadmap are still planned.
 
 ## Getting started
 

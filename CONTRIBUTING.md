@@ -22,7 +22,7 @@ Then run `dotnet build -c Release`. The project targets `net35` and references t
 ## Install and test locally
 
 1. Close the game.
-2. Copy `Clarity.dll` and `0Harmony.dll` from `bin/Release/net35` into `ProjectHospital_Data/StreamingAssets/Addons/Clarity` under your game directory. Keep the folder and DLL names matched. Do not copy the original game assemblies.
+2. Copy `Clarity.dll` and `0Harmony.dll` from `bin/Release/net35` into `ProjectHospital_Data/StreamingAssets/Addons/Clarity` under your game directory. Create the Clarity folder if needed and keep both DLLs directly inside it. Do not copy the original game assemblies.
 3. Enable **Enable loading of code mods (please be careful!)** in game options and restart.
 4. Load a separate sandbox save and select a patient. The current prototype should show one CLARITY TEST badge in the patient panel. Switch patients, select staff, close and reopen the panel, and reload a save.
 5. Check `%USERPROFILE%\AppData\LocalLow\Oxymoron Games\Project Hospital\output_log.txt` for `[Clarity]`. The Harmony path should log "Harmony patient panel patch installed" and "Harmony patient panel postfix ran". "Patient label created" alone does not prove the patch ran: the fallback watcher adds the same badge.
@@ -38,8 +38,8 @@ The badge is a proof of concept and may overlap existing information. To uninsta
 
 ## Making a change
 
-Start with a small issue and explain what the player should see or be able to do. Prefer observing the simulation rather than changing its rules. Use a separate branch, keep changes focused, and describe how you tested them. For code that uses a new game method, document what calls it and any limitations discovered.
+Choose a small issue from the active [roadmap milestone](ROADMAP.md) and explain what the player should see or be able to do. Prefer observing the simulation rather than changing its rules. Use a separate branch, keep changes focused, and describe how you tested them. For code that uses a new game method, document what calls it and any limitations discovered.
 
 Test both the normal and fallback paths when modifying the loader or patient panel. For UI work, check selection changes, multiple UI scales, duplicate controls, clipping, clicks, long translations, and returning to the menu. Record the game version and whether testing was actually performed; a successful compile is not an in-game test.
 
-Useful reading: [official code-modding tutorial](https://projecthospital.forumotion.com/t3090-modding-tutorial-setting-up-code-mods), [Harmony documentation](https://harmony.pardeike.net/), [Community Resource Pack](https://github.com/sleepy068/CommunityResourcePack).
+For background, see the [official code-modding tutorial](https://projecthospital.forumotion.com/t3090-modding-tutorial-setting-up-code-mods), [Harmony documentation](https://harmony.pardeike.net/) and the [Community Resource Pack](https://github.com/sleepy068/CommunityResourcePack). The pack is optional.

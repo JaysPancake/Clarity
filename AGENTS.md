@@ -1,14 +1,11 @@
 # Working on Clarity
 
-Clarity is a Project Hospital UI and quality-of-life mod. Read [readme.md](readme.md), [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md) and [UI-modding.md](UI-modding.md) before changing game-facing code.
+Start with the active milestone in [ROADMAP.md](ROADMAP.md). Use [CONTRIBUTING.md](CONTRIBUTING.md) for setup and [UI-modding.md](UI-modding.md) for game hooks.
 
-- Follow the current milestone and keep changes focused. Ask before changing simulation rules, adding a required dependency, or changing release scope.
-- Match the existing C# style and native `HospitalMod` loader. Keep `net35` and Harmony 2.2.2 unless a compatibility change is justified and tested.
-- Inspect locally available game references before relying on undocumented methods. Do not invent game APIs or claim an inferred reason is confirmed. Handle unavailable data gracefully.
-- Keep game assemblies, decompiled code, original assets, local paths and build output out of Git. Never edit the original game files.
-- Make UI additions idempotent; preserve the original controls, selections, game visibility rules and localization. Keep patches small and safe on menu/scene changes. Avoid per-frame scans or repeated log spam.
-- Prefer disabled/vanilla fallback behavior if a patch cannot be applied. Test with and without relevant features enabled. Do not claim a build or runtime test passed unless it was run.
-- Update the relevant existing documentation when a feature or build step changes. Record new hook names, known limitations and how to reproduce a test. Keep documentation concise and readable for volunteer modders.
-- Use clear commit messages and issue references. Do not fabricate authorship, contributors, reviews, or test results. Keep any assistance disclosure accurate if requested.
-
-Build and smoke-test instructions are in [CONTRIBUTING.md](CONTRIBUTING.md). If the game isn't available in the current environment, state what remains to be tested.
+- Keep changes focused on a player question. Preserve simulation rules, hidden information and existing controls. Ask before changing gameplay, adding required dependencies or expanding release scope.
+- Match the existing C# style. Keep the native loader, net35 and Harmony 2.2.2 unless a replacement has been tested in game.
+- Verify game methods locally. Separate facts from estimates and handle missing data. Keep advice optional.
+- Avoid repeated scans, duplicate controls and log spam. Check panel changes, localization and UI scaling.
+- If a module fails, leave the original interface usable. The prototype watcher deliberately creates the test badge when the Harmony hook fails.
+- Keep local paths, decompiled sources, game assets, assemblies and build output out of Git. Leave original game files untouched.
+- Update the relevant guide when setup or behavior changes. Record what you tested and what remains unverified. Distinguish a successful build from an in-game test.

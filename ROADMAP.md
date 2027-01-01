@@ -1,22 +1,69 @@
-# Roadmap
+# Clarity roadmap
 
-The goal is to make the hospital easier to understand, not to simplify the simulation. Versions below are planning targets, not release commitments. We'll adjust them when the game's limitations become clear.
+**In progress — v0.1 Foundation.** The loader, Harmony patch and patient badge have worked in game. Module settings, error handling and the checks below remain. Later milestones are planned. Versions describe the order of work and carry no release dates.
 
-| Milestone | Scope |
-| --- | --- |
-| v0.1 - Foundation | Native loader, reproducible build, basic UI hook, sandbox checks and game architecture notes. |
-| v0.2 - Patient and procedure inspector | Show why a patient is waiting and what a procedure (especially surgery) needs before it can begin. |
-| v0.3 - Patient journey | Explain admissions, location changes, transfers, care stages and discharge delays. |
-| v0.4 - Rooms and construction | Clear missing-equipment and access warnings, room requirements, searchable construction tools where practical. |
-| v0.5 - Staffing and hospital operations | Staff availability and assignment visibility, queues, beds, demand and operational bottlenecks. |
-| v0.6 - Alerts and usability | Notification filtering/aggregation, easier navigation, remembered preferences and contextual help. |
-| v0.9 - Compatibility and accessibility | UI scaling, readability, localization, optional features, vanilla/DLC/mod tests, performance and release preparation. |
-| v1.0 - Public release | A documented, tested release with installation, removal, known limitations and Workshop packaging if supported. |
+## [v0.1 - Foundation](https://github.com/JaysPancake/Clarity/milestone/1)
 
-## What counts as done?
+Give each feature its own settings, logging and error handling.
 
-Each milestone should have a working feature (or documented research result for foundation work), a short explanation of how it works, and repeatable verification steps. Confirm observed game states rather than guess; label inferred explanations and show when information is unavailable. Keep all current gameplay behavior intact unless a specific optional bug fix is agreed on.
+**Completion check** — Toggle a test module, switch patients and reload a sandbox save. A failed module logs its cause and leaves the panel usable. The test badge stays out of normal play.
 
-No changes to medical content, AI decision-making, finances or patient generation are planned for the initial overhaul. Major redesigns, multi-action undo, and other difficult changes remain exploratory until we know what the game exposes.
+## [v0.2 - Patient & Procedure Inspector](https://github.com/JaysPancake/Clarity/milestone/2)
 
-See [GitHub issues](https://github.com/JaysPancake/Clarity/issues) for individual tasks and [milestones](https://github.com/JaysPancake/Clarity/milestones) for progress.
+Why hasn’t this surgery started?
+
+**Completion check** — Select a delayed surgery and see the unmet requirement. When the cause is unavailable, say so. Clear the warning when the block lifts.
+
+## [v0.3 - Patient Journey](https://github.com/JaysPancake/Clarity/milestone/3)
+
+Why is this patient in the ICU? What’s delaying discharge?
+
+**Completion check** — Trace a transfer to its recorded reason and identify an outstanding discharge requirement. Show gaps in the history.
+
+## [v0.4 - Rooms & Construction](https://github.com/JaysPancake/Clarity/milestone/4)
+
+Why isn’t this room functional?
+
+**Completion check** — Identify missing equipment or blocked access in a test room. Fix the problem and confirm the warning clears.
+
+## [v0.5 - Staff Management](https://github.com/JaysPancake/Clarity/milestone/5)
+
+Why isn’t this doctor seeing patients?
+
+**Completion check** — Inspect the doctor’s assignment and availability. Check that the explanation changes when the doctor resumes work.
+
+## [v0.6 - Department Operations](https://github.com/JaysPancake/Clarity/milestone/6)
+
+Why is the emergency department overwhelmed?
+
+**Completion check** — Find the growing queue and inspect the staff, beds or equipment involved. Distinguish a busy resource from a confirmed cause.
+
+## [v0.7 - Hospital Insights](https://github.com/JaysPancake/Clarity/milestone/7)
+
+What limits throughput? Where could my next $50,000 help?
+
+**Completion check** — Compare capacity constraints with advice off. Turn advice on and see the evidence and uncertainty behind a suggested investment.
+
+## [v0.8 - Alerts & Assistance](https://github.com/JaysPancake/Clarity/milestone/8)
+
+How do I find the problem behind repeated alerts?
+
+**Completion check** — Group repeated alerts, open the affected patient or department and confirm filter preferences survive a restart.
+
+## [v0.9 - Compatibility & Polish](https://github.com/JaysPancake/Clarity/milestone/9)
+
+Can players read and use Clarity across different setups?
+
+**Completion check** — Repeat the main workflows at different UI scales, with long translations and with features disabled. Record performance and compatibility results for the base game, DLC and community mods.
+
+## [v1.0 - Public Release](https://github.com/JaysPancake/Clarity/milestone/10)
+
+Can a player install, upgrade and remove Clarity independently?
+
+**Completion check** — Follow the published instructions on a clean install, upgrade and remove the mod. Reopen a sandbox save and publish known limitations.
+
+## Across every milestone
+
+Keep features optional and preserve the simulation, including information the game deliberately hides. Explain what the game confirms, label estimates and say when the cause is unknown. Players can view the evidence with recommendations switched off.
+
+Check readability, performance and compatibility as each feature lands. Record the tested setup, steps and known gaps in the relevant [GitHub issue](https://github.com/JaysPancake/Clarity/issues). Use v0.9 to repeat those checks across the whole mod.
