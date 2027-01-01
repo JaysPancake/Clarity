@@ -4,12 +4,20 @@ See [the setup guide](CONTRIBUTING.md) to build and install Clarity. Game source
 
 ## How the badge reaches the patient panel
 
-1. On the first database load, TitleScreenController.LoadAddons scans addon folders. It checks for 0Harmony.dll and the code mods setting before loading the other DLLs. It creates a persistent object for our HospitalMod subclass, ClarityBootstrap.
-2. ClarityBootstrap.Awake installs the Harmony 2.2.2 patch. A postfix runs after CharacterPanelPatientPanelController.Init finishes. This lets the game connect its buttons before Clarity adds a child label.
-3. AddBadge checks for ClarityTestLabel first. The background and text ignore pointer clicks. The label inherits the patient panel’s visibility and scale.
-4. LateUpdate also checks each newly active panel. If the badge already exists, AddBadge returns. This fallback explains why a visible badge alone cannot verify Harmony.
+1. On the first database load, TitleScreenController.LoadAddons scans addon folders. It checks for 0Harmony.dll and the code mods setting before loading the other DLLs. It creates a persistent object for our HospitalMod subclass, ClarityBootstrap. It also calls Database.ReadFiles for each addon. That method enumerates the Database directory before filtering for XML. A missing directory produces a startup error that can appear over title-screen Options.
+2. ClarityBootstrap.Awake loads preferences and patches CharacterPanelPatientPanelController.Init with Harmony 2.2.2. Both developer mode and the badge setting must be enabled to draw the label.
+3. LateUpdate checks the active patient panel when diagnostics request a badge. It reuses the cached badge. The optional CLARITY_TEST_PATIENT_PATCH build also patches CharacterPanelPatientPanelController.Init and logs the first postfix call. Both paths share one module. Disabling detaches the badge before Unity destroys it so the same panel can be reused immediately.
+4. A fault pauses only that module. Retry clears partial UI before making one attempt. Reloading a save keeps the session fault. Restarting recreates the module from saved preferences.
 
-The live game log confirmed patch installation, postfix execution and badge creation. Harmony 2.3.3 previously failed with “Could not find RuntimeType”. The test badge can overlap patient details.
+## Verification on Project Hospital 1.2.23726
+
+Two launches with runtime patching crashed during loading. The logs stopped after unloading assets, before the patient postfix logged. The cause is unresolved. In a separate run with patching disabled, a tester confirmed a clean home screen, restored settings and a badge on the patient card. The tester switched patients, toggled developer mode off and back on, saved and reloaded a sandbox, returned to the menu and loaded another hospital. No duplicate badges, errors or crashes were reported. See the remaining checks in [issue #1](https://github.com/JaysPancake/Clarity/issues/1).
+
+## In-game settings
+
+OptionsController.Start constructs the native list. Keep that method unpatched. The startup error was traced to the missing Database directory and cleared after restoring it. LateUpdate now waits one frame after the in-game menu opens, then looks up the list once per menu instance. It uses the native row count and height to append one entry. The dedicated overlay inherits the options panel scale. Back hides it and Escape follows the native menu path. Clarity handles its own clicks because the native BoolFlagPanel handler also updates game settings and hospital tiles.
+
+Clarity captions currently use English and the game font with best-fit sizing. Check long labels and different UI scales in game. Keep graphics on the patient badge transparent to pointer input and the settings overlay opaque to clicks.
 
 ## Updating patient information
 

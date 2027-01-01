@@ -1,6 +1,6 @@
 # Clarity roadmap
 
-**In progress — v0.1 Foundation.** The loader, Harmony patch and patient badge have worked in game. Module settings, error handling and the checks below remain. Later milestones are planned. Versions describe the order of work and carry no release dates.
+**In progress — v0.1 Foundation.** Module settings and fault recovery are implemented. Track remaining in-game checks in [issue #1](https://github.com/JaysPancake/Clarity/issues/1). Later milestones are planned. Versions describe the order of work and carry no release dates.
 
 ## [v0.1 - Foundation](https://github.com/JaysPancake/Clarity/milestone/1)
 
