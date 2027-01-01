@@ -5,13 +5,19 @@ See [the setup guide](CONTRIBUTING.md) to build and install Clarity. Game source
 ## How the badge reaches the patient panel
 
 1. On the first database load, TitleScreenController.LoadAddons scans addon folders. It checks for 0Harmony.dll and the code mods setting before loading the other DLLs. It creates a persistent object for our HospitalMod subclass, ClarityBootstrap. It also calls Database.ReadFiles for each addon. That method enumerates the Database directory before filtering for XML. A missing directory produces a startup error that can appear over title-screen Options.
-2. ClarityBootstrap.Awake loads preferences and patches CharacterPanelPatientPanelController.Init with Harmony 2.2.2. Both developer mode and the badge setting must be enabled to draw the label.
+2. ClarityBootstrap.Awake loads preferences. The default build keeps Harmony 2.2.2 for native loader discovery and does not install a runtime patch. Both developer mode and the badge setting must be enabled to draw the label.
 3. LateUpdate checks the active patient panel when diagnostics request a badge. It reuses the cached badge. The optional CLARITY_TEST_PATIENT_PATCH build also patches CharacterPanelPatientPanelController.Init and logs the first postfix call. Both paths share one module. Disabling detaches the badge before Unity destroys it so the same panel can be reused immediately.
 4. A fault pauses only that module. Retry clears partial UI before making one attempt. Reloading a save keeps the session fault. Restarting recreates the module from saved preferences.
 
 ## Verification on Project Hospital 1.2.23726
 
-Two launches with runtime patching crashed during loading. The logs stopped after unloading assets, before the patient postfix logged. The cause is unresolved. In a separate run with patching disabled, a tester confirmed a clean home screen, restored settings and a badge on the patient card. The tester switched patients, toggled developer mode off and back on, saved and reloaded a sandbox, returned to the menu and loaded another hospital. No duplicate badges, errors or crashes were reported. See the remaining checks in [issue #1](https://github.com/JaysPancake/Clarity/issues/1).
+Two launches with runtime patching crashed during loading. The logs stopped after unloading assets, before the patient postfix logged. The cause is unresolved. In a separate run with patching disabled, a tester confirmed a clean home screen, restored settings and a badge on the patient card. The tester switched patients, toggled developer mode off and back on, saved and reloaded a sandbox, returned to the menu and loaded another hospital. No duplicate badges, errors or crashes were reported.
+
+A separate recovery build simulated a missing hook, two badge faults and a failed settings write. Patient cards remained usable across selection changes and sandbox reload. The log recorded one fault at the initial attempt and one at the first Retry. The second Retry cleared the warning and created one badge. The disk warning cleared on the next successful save.
+
+The installed files were restored from the normal Release output and matched the package by SHA-256. On that build the tester confirmed Back and Escape, UI scaling, switching between staff and patients, and a hidden badge after restarting with developer mode disabled. The tester reported no clipping or control overlap. Captions are English. Other languages remain unverified.
+
+A separate test ran CheckMenu with stand-in controls. A missing OptionsController and an exception from Attach each produced one warning across 100 updates. The native test callback still worked. This check did not simulate Unity rendering. See [issue #1](https://github.com/JaysPancake/Clarity/issues/1) for acceptance evidence.
 
 ## In-game settings
 

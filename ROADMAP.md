@@ -1,10 +1,10 @@
 # Clarity roadmap
 
-**In progress — v0.1 Foundation.** Module settings and fault recovery are implemented. Track remaining in-game checks in [issue #1](https://github.com/JaysPancake/Clarity/issues/1). Later milestones are planned. Versions describe the order of work and carry no release dates.
+**Completed — v0.1 Foundation.** [Acceptance results](https://github.com/JaysPancake/Clarity/issues/1) cover the watcher build on Project Hospital 1.2.23726. **Next — v0.2 Patient & Procedure Inspector.** Versions describe the order of work and carry no release dates.
 
 ## [v0.1 - Foundation](https://github.com/JaysPancake/Clarity/milestone/1)
 
-Give each feature its own settings, logging and error handling.
+Clarity provides live settings, persistent preferences, module logging and recovery. The patient badge is a developer diagnostic and starts off.
 
 **Completion check** — Toggle a test module, switch patients and reload a sandbox save. A failed module logs its cause and leaves the panel usable. The test badge stays out of normal play.
 
